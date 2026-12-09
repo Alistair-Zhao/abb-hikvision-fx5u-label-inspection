@@ -1,6 +1,6 @@
 # ABB + 海康视觉 + FX5U 标签检测与贴装
 
-[![Protocol tests](https://github.com/yingkaizhao/abb-hikvision-fx5u-label-inspection/actions/workflows/tests.yml/badge.svg)](https://github.com/yingkaizhao/abb-hikvision-fx5u-label-inspection/actions/workflows/tests.yml)
+[![Protocol tests](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/actions/workflows/tests.yml/badge.svg)](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![Platform](https://img.shields.io/badge/Platform-ABB%20%2B%20Hikrobot%20%2B%20FX5U-darkgreen)
 
