@@ -1,0 +1,28 @@
+name: 故障或异常反馈
+description: 报告通信、协议、视觉集成或文档问题
+title: '[Bug] '
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 软件版本、模拟器或实机环境；不要填写密码或设备授权信息。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果与实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: frames
+    attributes:
+      label: 脱敏后的原始报文及日志
+      description: 说明触发字符、完整响应及错误发生在哪条指令。
