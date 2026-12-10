@@ -1,14 +1,34 @@
 # ABB + 海康视觉 + FX5U 标签检测与贴装
 
 [![Protocol tests](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/actions/workflows/tests.yml/badge.svg)](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/actions/workflows/tests.yml)
-![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![Platform](https://img.shields.io/badge/Platform-ABB%20%2B%20Hikrobot%20%2B%20FX5U-darkgreen)
 
 **面向实际产线的视觉辅助标签检测与贴装技术方案。** 三菱 FX5U 负责工序与目标颜色，ABB 机器人吸取标签并触发海康智能相机，根据颜色及 OK/NG 状态选择贴装或原位退回。
 
 Production-oriented integration of an ABB robot, a Hikrobot smart camera and a Mitsubishi FX5U PLC for label inspection and placement.
 
-本项目公开技术接口、独立 RAPID 通信示例、集成方法和可在电脑上运行的相机模拟器。源码示例不包含现场运动坐标、设备授权或整机恢复包。
+本项目包含作者确认的 **ABB 现场主程序、FX5U PLC 工程、MCGS 触摸屏工程及海康 SCMVS 相机方案**。实际设备使用 ABB RAPID、PLC 与相机方案完成任务，**不依赖 Python**。
+
+## 整体运行视频
+
+[观看或下载整体运行演示视频](demo-overall-operation.mp4)
+
+作者提供的设备总体运行实拍，原文件名为 12月10日.mp4。视频按原文件上传，未剪辑；它展示现场运行，不替代逐项测试记录。
+
+## 先看这里：实际工程代码
+
+| 现场文件 | 用途 |
+|---|---|
+| [site-project/MainModule.mod](site-project/MainModule.mod) | ABB 完整活动主模块：main、k0～k4、s、24 个取签点与 4 个贴标点 |
+| [site-project/user.sys](site-project/user.sys) | ABB reg1～reg5 等数据声明 |
+| [site-project/EIO.cfg](site-project/EIO.cfg) | ABB 现场 I/O 配置 |
+| [site-project/4.gx3](site-project/4.gx3) | 三菱 FX5U 的 GX Works3 原工程 |
+| [site-project/4.MCE](site-project/4.MCE) | MCGS 触摸屏原工程 |
+| [site-project/kkk.scsln](site-project/kkk.scsln) | 海康 SCMVS 原相机方案 |
+
+来源、打开方式、程序对应关系与校验值见 [现场工程说明](site-project/README.md)。这些原文件由作者于 2026-12-09 确认，发布时保持内容不变；不包含控制柜整机恢复备份或软件授权。
+
+仓库另附独立通信示例和电脑模拟测试工具，方便技术交流；它们不替代现场原工程。
 
 ## 工作流程
 
@@ -64,9 +84,9 @@ flowchart TD
 | [docs/validation.md](docs/validation.md) | 测试项目、执行方式及验证范围 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本更新记录 |
 
-## 在电脑上验证协议
+## 可选：在电脑上模拟验证协议（现场运行不需要）
 
-需要 Python 3.11 或更新版本；无第三方依赖。
+只有使用以下可选模拟器及自动测试时，才需要 Python 3.11 或更新版本；无第三方依赖。GitHub 的 Protocol tests 徽章仅代表辅助 Python 测试结果。
 
 ```bash
 python -m unittest discover -s tests -v
@@ -86,7 +106,7 @@ python -m tools.protocol --host 127.0.0.1 --port 8192
 
 每个连接只完成一次 `k → 四字节结果` 交互。服务器依次循环返回设置的结果。要让机器人连接电脑上的模拟器，需要将监听地址和机器人模块中的 `camHost` 改为实际电脑有线地址。
 
-## 接入机器人
+## 独立通信示例的接入方式
 
 1. 核实控制器具备本项目所用 Socket 指令及相应网络配置。
 2. 修改模块内的 `camHost`、`camPort`、`camTimeout`，在对应版本的 RobotStudio / 控制器检查编译。
