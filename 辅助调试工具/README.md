@@ -36,8 +36,8 @@ python -m tools.protocol --host 127.0.0.1 --port 8192
 
 127.0.0.1 means this computer, not the physical camera. The simulator does not control the robot or validate real image recognition.
 
-## RAPID 示例与原程序不同 / The optional RAPID example differs
+## RAPID 示例与机器人程序不同 / The optional RAPID example differs
 
-原 s 将非合格返回统一转 n；独立 CameraCheck 只将明确 b;0;/w;0; 转 n，非法数据和通信失败返回 e，并设置 2 秒超时。它不移动机器人或操作吸盘。若采用示例，调用方必须另外处理 e，不能直接替换原 s 后运行。此示例未重新在控制器编译或实机验证。
+s 将非合格返回统一转 n；独立 CameraCheck 只将明确 b;0;/w;0; 转 n，非法数据和通信失败返回 e，并设置 2 秒超时。它不移动机器人或操作吸盘。若采用示例，调用方必须另外处理 e，不能直接替换s 后运行。此示例未重新在控制器编译或实机验证。
 
 The original s maps nonaccepted received frames to n. The separate CameraCheck maps explicit b;0;/w;0; to n and returns e for invalid data or communication failure, with a two-second timeout. It contains no motion or suction control. Callers must handle e explicitly; do not replace s blindly. This example has not been newly compiled or hardware-tested.

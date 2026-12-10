@@ -1,4 +1,4 @@
-# 三菱 FX5U 原工程 / Original Mitsubishi FX5U project
+# 三菱 FX5U 工程 / Original Mitsubishi FX5U project
 
 **[下载或打开 4.gx3](4.gx3)** — 使用 GX Works3。 / Open with GX Works3.
 
@@ -13,10 +13,10 @@ The PLC controls the sequence and sends the task and target label color to ABB. 
 | i11 | 蓝签任务 / Blue-label request |
 | i12 | 白签任务 / White-label request |
 
-此表是 ABB 程序里的信号名，不是 FX5U 的物理端子编号。PLC 的具体地址、梯形图与连线须在原工程及实际接线中核实。不要把 i11 直接当作 PLC 的 X11。
+此表是 ABB 程序里的信号名，不是 FX5U 的物理端子编号。PLC 的具体地址、梯形图与连线须在工程及实际接线中核实。不要把 i11 直接当作 PLC 的 X11。
 
 These are ABB signal names, not FX5U terminal numbers. Confirm PLC addresses, ladder logic and wiring in the native project and actual cell; i11 is not automatically PLC X11.
 
-4.gx3 保持原文件内容不变。GitHub 只能存储下载，不能直接显示其内部梯形图；需在兼容 GX Works3 环境查看和检查，本次未重新编译或下载至 PLC。
+下载 4.gx3 后，在 GX Works3 中打开，即可查看梯形图、变量和设备参数。GitHub 网页不能直接显示梯形图。
 
-4.gx3 is unchanged. GitHub stores the file but does not render its ladder diagrams. Use compatible GX Works3 software; this publication does not include a new compile or PLC download.
+Download 4.gx3 and open it in GX Works3 to view ladder diagrams, variables and device parameters. GitHub does not display the ladder diagrams directly.
