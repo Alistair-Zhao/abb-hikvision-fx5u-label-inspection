@@ -1,6 +1,6 @@
 # 旧版备份 / Previous field version
 
-这里保留改进前的现场 MainModule.mod，内容未经修改，仅供历史对照或回退。正常阅读和使用请打开 [当前主程序](../MainModule.mod) 与 [视觉通信说明](../视觉通信说明.md)。
+我把改进前的现场 MainModule.mod 留在这里，内容未经修改，仅供历史对照或回退。正常阅读和使用请打开 [当前主程序](../MainModule.mod) 与 [视觉通信说明](../视觉通信说明.md)。
 
 This directory preserves the unchanged previous field MainModule.mod for comparison or rollback. For normal use, open the [current main program](../MainModule.mod) and [vision communication guide](../视觉通信说明.md).
 
