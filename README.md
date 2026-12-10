@@ -73,6 +73,18 @@ The robot program uses **24 pick slots and 4 placement positions**. Check coordi
 
 **接线参考 / Wiring reference:** [本项目 ABB 信号表](06-新手使用说明/本项目ABB信号表.docx)。其他项目必须按自己的信号表与实际接线修改程序。 / Other projects must adapt the program to their own signal table and wiring.
 
+## 视觉改进版 / Revised vision program
+
+[打开带中文注释的完整程序 / Open the commented program](02-ABB机器人程序/视觉改进版/MainModule.mod) · [改动和加载方法 / Changes and loading](02-ABB机器人程序/视觉改进版/README.md)
+
+视觉改进版区分合格、NG 与通信故障，拍照前清空旧结果，并处理连接、接收超时。查看代码时建议从这一版开始；上一级 MainModule.mod 保留现场原版，方便对照。
+
+The revised program distinguishes accepted labels, NG and communication faults, clears previous results before inspection, and handles connection and receive timeouts. Start here when reading the code; the parent folder retains the original field version for comparison.
+
+两个文件都叫 MainModule，是替换关系，不能同时加载。改进版的电脑协议测试已通过，RobotWare 编译和实机验证仍需按说明完成。
+
+Both files define MainModule and are alternatives, not modules to load together. Computer protocol tests pass; RobotWare compilation and hardware validation must still be completed as described in the guide.
+
 ## 🚀 第一次使用 / First steps
 
 1. **只想了解 / Just exploring:** 看视频，再读 [从哪里开始](06-新手使用说明/从哪里开始.md)。 / Watch the video, then read the getting-started guide.
