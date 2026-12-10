@@ -1,5 +1,9 @@
 # ABB 机器人程序 / ABB robot programs
 
+视觉通信的完整改进版及改动说明见 [视觉改进版](视觉改进版/README.md)：明确区分 NG 与通信故障，并附中文代码注释。原现场文件保留。
+
+See the [revised vision version](视觉改进版/README.md) for strict NG/fault handling and commented code. The original field files are retained.
+
 **先读 [程序说明](程序说明.md)，再打开 MainModule.mod。 / Read the routine guide first, then open MainModule.mod.**
 
 | 文件 / File | 是什么 / Purpose |
