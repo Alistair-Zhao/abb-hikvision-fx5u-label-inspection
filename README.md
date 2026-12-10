@@ -33,7 +33,9 @@ I built this cell to load bottles into boxes, fit lids and apply labels. The PLC
 flowchart LR
     A[PLC 指定颜色 / Select color] --> B[ABB 吸取标签 / Pick label]
     B --> C[海康相机检查 / Camera inspection]
-    C --> D{颜色正确且合格? / Match and OK?}
+    C --> G{有效报文? / Valid frame?}
+    G -->|是 / Yes| D{颜色正确且合格? / Match and OK?}
+    G -->|通信异常 / Communication fault| H[停止并排查 / Stop and diagnose]
     D -->|是 / Yes| E[贴到产品上 / Place on product]
     D -->|错色或 NG / Wrong color or NG| F[原位放回 / Return to pick slot]
 ```
@@ -77,7 +79,7 @@ The robot program uses **24 pick slots and 4 placement positions**. Check coordi
 
 [打开带中文注释的完整程序 / Open the commented program](02-ABB机器人程序/MainModule.mod) · [改动和加载方法 / Changes and loading](02-ABB机器人程序/视觉通信说明.md)
 
-视觉改进版区分合格、NG 与通信故障，拍照前清空旧结果，并处理连接、接收超时。[MainModule.mod](02-ABB机器人程序/MainModule.mod) 就是当前主版本；旧程序仅保存在 [旧版备份](02-ABB机器人程序/旧版备份/README.md)，用于对照和回退。
+当前主程序区分合格、NG 与通信故障，拍照前清空旧结果，并处理连接、接收超时。[MainModule.mod](02-ABB机器人程序/MainModule.mod) 就是当前主版本；旧程序仅保存在 [旧版备份](02-ABB机器人程序/旧版备份/README.md)，用于对照和回退。
 
 The revised program distinguishes accepted labels, NG and communication faults, clears previous results before inspection, and handles connection and receive timeouts. [MainModule.mod](02-ABB机器人程序/MainModule.mod) is the current main version. The original program is retained only in [旧版备份](02-ABB机器人程序/旧版备份/README.md) for comparison and rollback.
 

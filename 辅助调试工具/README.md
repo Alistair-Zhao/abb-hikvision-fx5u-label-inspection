@@ -8,7 +8,7 @@
 | tools/protocol.py | 电脑模拟客户端，发 k 并解析四字节结果 / Client for trigger and result parsing |
 | tools/__init__.py | Python 包标记 / Python package marker |
 | tests/ | 检查四种结果、分段接收、断线、超时等 / Protocol and socket test cases |
-| 独立通信示例/CameraComm.mod | 另一个无运动 RAPID 示例；不是现场 MainModule / Separate motion-free example, not the original main module |
+| 独立通信示例/CameraComm.mod | 另一个无运动 RAPID 示例；不是现场 MainModule / Separate motion-free example, not the current main module |
 
 ## 电脑测试 / Desktop tests
 
@@ -38,6 +38,6 @@ python -m tools.protocol --host 127.0.0.1 --port 8192
 
 ## RAPID 示例与机器人程序不同 / The optional RAPID example differs
 
-s 将非合格返回统一转 n；独立 CameraCheck 只将明确 b;0;/w;0; 转 n，非法数据和通信失败返回 e，并设置 2 秒超时。它不移动机器人或操作吸盘。若采用示例，调用方必须另外处理 e，不能直接替换s 后运行。此示例未重新在控制器编译或实机验证。
+主程序 s 和独立 CameraCheck 都只将明确 b;0;/w;0; 转为 n，连接与接收分别限时 2 秒。区别在于错误处理：主程序遇到非法报文会停住，通信错误清理后上报；独立示例返回 e，由调用方决定后续处理。示例不移动机器人或操作吸盘，不能直接替换 s 后运行。主程序已通过编译和实机运行，独立示例的控制器编译与实机验证尚未完成。
 
-The original s maps nonaccepted received frames to n. The separate CameraCheck maps explicit b;0;/w;0; to n and returns e for invalid data or communication failure, with a two-second timeout. It contains no motion or suction control. Callers must handle e explicitly; do not replace s blindly. This example has not been newly compiled or hardware-tested.
+Both the main s and the standalone CameraCheck map only explicit b;0;/w;0; to n, with separate two-second connect and receive timeouts. Their error handling differs: the main program stops on undefined frames and propagates communication errors after cleanup; the example returns e for the caller to handle. The example contains no motion or suction control and is not a drop-in replacement for s. The main program has passed compilation and a physical robot run; the standalone example has not yet been controller-compiled or hardware-validated.
