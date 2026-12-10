@@ -2,7 +2,7 @@
 
 **[下载或打开 kkk.scsln](kkk.scsln)** — 使用海康 SCMVS。 / Open with Hikrobot SCMVS.
 
-相机负责拍照，识别标签颜色并给出合格 / 不合格结果；机器人决定贴标还是原位放回。
+我用海康智能相机检测标签颜色和得分，再把合格 / 不合格结果发给 ABB，由机器人决定贴标还是原位放回。
 
 The camera captures an image, identifies label color and reports acceptance. The robot decides whether to place or return the label. 
 
