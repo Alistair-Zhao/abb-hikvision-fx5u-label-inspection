@@ -13,9 +13,9 @@
 
 ## 项目简介 / Overview
 
-这是我搭建的瓶装产品装配工位，使用 **ABB 机器人、海康智能相机和三菱 FX5U PLC**，完成装瓶、加盖和标签贴装。PLC 指定蓝签或白签，相机确认取到的标签是否符合要求，机器人据此贴标或原位放回。
+这个仓库记录了我参与搭建的瓶装产品装配工位，使用 **ABB 机器人、海康智能相机和三菱 FX5U PLC**，完成装瓶、加盖和标签贴装。PLC 指定蓝签或白签，相机确认取到的标签是否符合要求，机器人据此贴标或原位放回。
 
-I built this bottle-assembly cell with an **ABB robot, a Hikrobot smart camera and a Mitsubishi FX5U PLC**. It loads bottles into boxes, fits lids and applies labels. The PLC requests blue or white; the camera checks the picked label, and the robot either places it or returns it to its original slot.
+This repository documents a bottle-assembly cell I helped build with an **ABB robot, a Hikrobot smart camera and a Mitsubishi FX5U PLC**. It loads bottles into boxes, fits lids and applies labels. The PLC requests blue or white; the camera checks the picked label, and the robot either places it or returns it to its original slot.
 
 ## 运行演示 / Demo
 
@@ -38,7 +38,7 @@ flowchart TD
     C -->|"同一网线 · 返回四字节结果"| R
 ```
 
-PLC 与机器人信号名和地址须对照[信号表](06-使用说明/信号对应表.md)；图中不推定 PLC/HMI 的物理通信接口。TCP 不是安全协议，设备联锁与安全回路须按实际工位验证。
+PLC 与机器人信号名和地址须对照[信号表](06-使用说明/信号对应表.md)；PLC 和触摸屏的接口、地址与接线请查看对应工程。TCP 不是安全协议，设备联锁与安全回路须按实际工位验证。
 
 ## 从哪里开始 / Start here
 
@@ -59,7 +59,7 @@ cd 辅助调试工具
 python -m unittest discover -s tests -v
 ```
 
-**验证边界：** 下面的实机记录来自维护者原工位；CI 仅验证 Python 协议工具，不验证 RAPID 编译、PLC 工程或图像识别准确率。软件版本兼容性和跨工位适用性尚需复现记录，见[验证说明](06-使用说明/移植与验证.md)。
+我在原工位完成了下面记录的编译和运行检查。仓库的自动测试只检查 Python 通信工具；其他设备上的运行结果，以及相机的识别准确率，还需要单独测试。具体见[移植与验证](06-使用说明/移植与验证.md)。
 
 ## 标签检测流程 / Label inspection
 
