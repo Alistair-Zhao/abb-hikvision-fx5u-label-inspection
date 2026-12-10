@@ -2,7 +2,7 @@
 
 **[下载或打开 4.gx3](4.gx3)** — 使用 GX Works3。 / Open with GX Works3.
 
-PLC 负责工序控制并向 ABB 指定任务与目标标签颜色。机器人完成后用相应输出反馈；相机结果由 ABB 读取。
+我在这套工位中用 FX5U 控制工序，向 ABB 指定任务和目标标签颜色。机器人完成后用相应输出反馈；相机结果由 ABB 读取。
 
 The PLC controls the sequence and sends the task and target label color to ABB. The robot reports completion through outputs and reads camera results itself.
 
