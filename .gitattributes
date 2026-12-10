@@ -11,3 +11,7 @@
 *.scsln -text
 *.mp4 -text
 *.gif -text
+
+# RAPID is not supported by GitHub Linguist; avoid classifying robot modules as AMPL.
+*.mod linguist-language=Text linguist-detectable=false
+02-ABB机器人程序/*.sys linguist-language=Text linguist-detectable=false
