@@ -14,10 +14,6 @@ MODULE MainModule
     CONST robtarget p120{4}:=[[[-11.22,295.36,359.69],[0.15274,-0.742703,0.110025,0.642617],[0,1,-2,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]],[[-11.17,321.52,356.99],[0.152729,-0.742624,0.109887,0.642735],[0,1,-2,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]],[[-12.27,348.03,357.71],[0.152789,-0.742573,0.109899,0.642778],[0,1,-2,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]],[[-12.25,374.02,358.13],[0.152789,-0.742505,0.109885,0.642858],[0,1,-2,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]]];
     CONST robtarget p130:=[[309.33,71.63,630.96],[0.534181,-0.473963,0.513011,0.476267],[-1,1,-2,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
     VAR string r;
-    LOCAL VAR socketdev visionSocket; ! 相机连接句柄，关闭操作由专用例行程序统一处理
-    CONST string visionIP:="192.168.3.66"; ! 相机 TCP Server 地址
-    CONST num visionPort:=8192; ! 相机监听端口
-    CONST num visionTimeout:=2; ! 连接和接收各自的等待上限，单位秒
 
     PROC main()
         Reset o7;
@@ -93,15 +89,15 @@ MODULE MainModule
         WaitTime 0.5;
         MoveL Offs(p80{reg2},0,0,100),v1000,fine,tool0;
         MoveJ p70,v1000,fine,tool0;
-        MoveL p100,v1000,fine,tool0; ! 到实际拍照点并停稳，沿用现场示教坐标
-        s; ! 拍照并校验完整报文；通信异常不会正常返回
-        IF r="b" THEN ! 仅所需颜色且得分合格时贴标
-            k4; ! 放到当前产品的贴标位置并发送原有完成信号
+        MoveL p100,v1000,fine,tool0;
+        s;
+        IF r="b" THEN
+            k4;
         ELSE
             MoveJ p70,v1000,fine,tool0;
             MoveL Offs(p80{reg2},0,0,100),v1000,fine,tool0;
-            MoveL p80{reg2},v1000,fine,tool0; ! 返回本次取签的同一格，序号没有改变
-            reset o14; ! 到原位后才释放标签；o14 是本工位取签吸盘
+            MoveL p80{reg2},v1000,fine,tool0;
+            reset o14;
             WaitTime 0.5;
             MoveL Offs(p80{reg2},0,0,100),v1000,fine,tool0;
             MoveJ p70,v1000,fine,tool0;
@@ -120,15 +116,15 @@ MODULE MainModule
         WaitTime 0.5;
         MoveL Offs(p80{reg2},0,0,100),v1000,fine,tool0;
         MoveJ p70,v1000,fine,tool0;
-        MoveL p100,v1000,fine,tool0; ! 到实际拍照点并停稳，沿用现场示教坐标
-        s; ! 拍照并校验完整报文；通信异常不会正常返回
-        IF r="w" THEN ! 仅所需颜色且得分合格时贴标
-            k4; ! 放到当前产品的贴标位置并发送原有完成信号
+        MoveL p100,v1000,fine,tool0;
+        s;
+        IF r="w" THEN
+            k4;
         ELSE
             MoveJ p70,v1000,fine,tool0;
             MoveL Offs(p80{reg2},0,0,100),v1000,fine,tool0;
-            MoveL p80{reg2},v1000,fine,tool0; ! 返回本次取签的同一格，序号没有改变
-            reset o14; ! 到原位后才释放标签；o14 是本工位取签吸盘
+            MoveL p80{reg2},v1000,fine,tool0;
+            reset o14;
             WaitTime 0.5;
             MoveL Offs(p80{reg2},0,0,100),v1000,fine,tool0;
             MoveJ p70,v1000,fine,tool0;
@@ -154,39 +150,18 @@ MODULE MainModule
         ENDIF
     ENDPROC
 
-    LOCAL PROC CloseVisionSocket()
-        SocketClose visionSocket; ! 正常和异常路径都尝试释放本次连接
-    ERROR
-        RETURN; ! 仅忽略清理时的关闭错误，保留调用者的原始通信错误
-    ENDPROC
-
-    PROC s() ! 拍照一次；返回 b=合格蓝签、w=合格白签、n=明确的 NG
-        VAR string frame; ! 保存完整原始报文，避免与处理后的颜色混用
-        r:=""; ! 每次先清空上次结果，通信失败时不保留旧颜色
-        frame:=""; ! 清空本次接收缓冲变量
-        CloseVisionSocket; ! 清理可能由中断遗留的连接
-        SocketCreate visionSocket; ! 创建本次 TCP 连接
-        SocketConnect visionSocket,visionIP,visionPort\Time:=visionTimeout; ! 限时连接相机
-        SocketSend visionSocket\Str:="k"; ! 发送小写 k，触发当前相机方案
-        SocketReceive visionSocket\Str:=frame\ReadNoOfBytes:=4\Time:=visionTimeout; ! 等待完整四字节结果
-        CloseVisionSocket; ! 收到本次报文后释放连接，沿用原程序一拍一连接的方式
-        TPWrite frame; ! 显示相机原始结果，方便现场核对
-        IF frame="b;1;" THEN ! 蓝色且得分合格
-            r:="b"; ! k2 接受，k3 原位放回
-        ELSEIF frame="w;1;" THEN ! 白色且得分合格
-            r:="w"; ! k3 接受，k2 原位放回
-        ELSEIF frame="b;0;" OR frame="w;0;" THEN ! 相机明确判定得分不合格
-            r:="n"; ! 两种取签流程都执行原位放回
-        ELSE ! 非约定报文不能当成物料 NG
-            TPWrite "Camera data error"; ! 显示协议异常
-            WHILE TRUE DO ! 故障未排除时不返回取签流程
-                Stop; ! 停止程序；不改变吸盘输出，按继续仍会停住
-            ENDWHILE
+    PROC s()
+        VAR socketdev sock;
+        SocketCreate sock;
+        SocketConnect sock,"192.168.3.66",8192;
+        SocketSend sock\Str:="k";
+        SocketReceive sock\Str:=r\ReadNoOfBytes:=4;
+        SocketClose sock;
+        TPWrite r;
+        IF r="b;1;" OR r="w;1;" THEN
+            r:=StrPart(r,1,1);
+        ELSE
+            r:="n";
         ENDIF
-    ERROR ! 处理创建、连接、发送、接收产生的运行错误
-        r:=""; ! 错误路径也不允许保留可用颜色
-        CloseVisionSocket; ! 尽力关闭连接，不掩盖原错误
-        TPWrite "Camera communication error"; ! 提示检查相机、电缆、IP 和运行状态
-        RAISE; ! 将原错误交给控制器；不作为 NG 正常返回
     ENDPROC
 ENDMODULE

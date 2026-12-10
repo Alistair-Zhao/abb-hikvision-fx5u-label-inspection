@@ -73,17 +73,17 @@ The robot program uses **24 pick slots and 4 placement positions**. Check coordi
 
 **接线参考 / Wiring reference:** [本项目 ABB 信号表](06-新手使用说明/本项目ABB信号表.docx)。其他项目必须按自己的信号表与实际接线修改程序。 / Other projects must adapt the program to their own signal table and wiring.
 
-## 视觉改进版 / Revised vision program
+## 当前主程序 / Current main program
 
-[打开带中文注释的完整程序 / Open the commented program](02-ABB机器人程序/视觉改进版/MainModule.mod) · [改动和加载方法 / Changes and loading](02-ABB机器人程序/视觉改进版/README.md)
+[打开带中文注释的完整程序 / Open the commented program](02-ABB机器人程序/MainModule.mod) · [改动和加载方法 / Changes and loading](02-ABB机器人程序/视觉通信说明.md)
 
-视觉改进版区分合格、NG 与通信故障，拍照前清空旧结果，并处理连接、接收超时。查看代码时建议从这一版开始；上一级 MainModule.mod 保留现场原版，方便对照。
+视觉改进版区分合格、NG 与通信故障，拍照前清空旧结果，并处理连接、接收超时。[MainModule.mod](02-ABB机器人程序/MainModule.mod) 就是当前主版本；旧程序仅保存在 [旧版备份](02-ABB机器人程序/旧版备份/README.md)，用于对照和回退。
 
-The revised program distinguishes accepted labels, NG and communication faults, clears previous results before inspection, and handles connection and receive timeouts. Start here when reading the code; the parent folder retains the original field version for comparison.
+The revised program distinguishes accepted labels, NG and communication faults, clears previous results before inspection, and handles connection and receive timeouts. [MainModule.mod](02-ABB机器人程序/MainModule.mod) is the current main version. The original program is retained only in [旧版备份](02-ABB机器人程序/旧版备份/README.md) for comparison and rollback.
 
-两个文件都叫 MainModule，是替换关系，不能同时加载。改进版已通过电脑协议测试，我也已完成 RobotStudio 编译检查和实机运行验证（2026-12-10）。其他设备使用前仍需按说明核对并验证。
+下载和加载主目录中的 MainModule.mod；备份目录不是运行入口，不要同时加载其中的同名模块。改进版已通过电脑协议测试，我也已完成 RobotStudio 编译检查和实机运行验证（2026-12-10）。其他设备使用前仍需按说明核对并验证。
 
-Both files define MainModule and are alternatives, not modules to load together. Computer protocol tests pass. I also completed the RobotStudio compilation check and physical robot run on 2026-12-10. Other cells still require their own checks and validation.
+Download and load MainModule.mod from the main program directory. The backup is not an entry point; do not load its duplicate module alongside the main version. Computer protocol tests pass. I also completed the RobotStudio compilation check and physical robot run on 2026-12-10. Other cells still require their own checks and validation.
 
 ## 🚀 第一次使用 / First steps
 
