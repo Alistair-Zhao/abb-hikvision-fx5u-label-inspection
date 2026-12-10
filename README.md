@@ -68,6 +68,6 @@ For another cell, adapt the program to its signal table and wiring, check toolin
 
 [问题反馈 / Issues](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/issues) · [参与贡献 / Contributing](参与贡献.md) · [使用范围 / Usage terms](使用范围与声明.md) · [更新记录 / Changelog](更新记录.md)
 
-项目目前未指定通用开源许可证，复制、修改、再分发或商用前请先确认使用范围。仓库不包含厂商软件安装包、控制器授权或整机恢复备份。
+本项目源码公开，采用[自定义非商业使用许可](LICENSE)：允许非商业学习、研究、修改及免费分享；商业用途须事先联系作者并获得明确书面授权。商业授权请通过 [GitHub Issues](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/issues) 咨询。仓库不包含厂商软件安装包、控制器授权或整机恢复备份。本许可不属于 OSI 意义上的开源许可证。
 
-No general open-source license has been assigned. Please confirm permissions before copying, modifying, redistributing or using the project commercially. Vendor installers, controller licenses and full controller recovery backups are not included.
+Source available under a [custom noncommercial license](LICENSE). Noncommercial learning, research, modification and free redistribution are permitted under its terms. Commercial use requires prior explicit written authorization; contact the author through GitHub Issues. Vendor installers, controller licenses and full recovery backups are excluded. This is not an OSI-approved open-source license.
