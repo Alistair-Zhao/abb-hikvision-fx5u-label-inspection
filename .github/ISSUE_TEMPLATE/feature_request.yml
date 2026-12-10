@@ -1,17 +1,16 @@
-name: 功能或文档建议
-description: 提出有明确应用场景的改进
-title: '[Feature] '
+name: "建议与问题 / Suggestions and questions"
+description: "请提供场景和现象 / Describe your context and observations"
 body:
   - type: textarea
-    id: usecase
+    id: context
     attributes:
-      label: 应用场景与问题
+      label: "使用场景与软件版本 / Context and software versions"
     validations:
       required: true
   - type: textarea
-    id: proposal
+    id: details
     attributes:
-      label: 建议方案
-      description: 说明是否改变两端协议、PLC握手或机器人运动逻辑。
+      label: "问题或建议 / Problem or proposal"
+      description: "说明文件、预期与实际现象；不要上传秘密 / Include files, expected and actual behavior; no secrets"
     validations:
       required: true

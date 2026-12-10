@@ -3,3 +3,11 @@
 *.py text eol=lf
 *.yml text eol=lf
 *.mod text eol=crlf
+02-ABB机器人程序/MainModule.mod -text
+02-ABB机器人程序/user.sys -text
+02-ABB机器人程序/EIO.cfg -text
+*.gx3 -text
+*.MCE -text
+*.scsln -text
+*.mp4 -text
+*.gif -text

@@ -1,126 +1,99 @@
-# ABB + 海康视觉 + FX5U 标签检测与贴装
+<div align="center">
 
-[![Protocol tests](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/actions/workflows/tests.yml/badge.svg)](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/actions/workflows/tests.yml)
-![Platform](https://img.shields.io/badge/Platform-ABB%20%2B%20Hikrobot%20%2B%20FX5U-darkgreen)
+# ABB + 海康视觉：标签检测与自动贴装
+### ABB + Hikrobot Vision: Label Inspection & Placement
 
-**面向实际产线的视觉辅助标签检测与贴装技术方案。** 三菱 FX5U 负责工序与目标颜色，ABB 机器人吸取标签并触发海康智能相机，根据颜色及 OK/NG 状态选择贴装或原位退回。
+**PLC 下任务，机器人取标签，相机检查颜色；合格贴上，不合格放回原位。**
 
-Production-oriented integration of an ABB robot, a Hikrobot smart camera and a Mitsubishi FX5U PLC for label inspection and placement.
+**The PLC requests a label color. The robot picks a label, the camera checks it, and the robot either places it or returns it to its original slot.**
 
-本项目包含作者确认的 **ABB 现场主程序、FX5U PLC 工程、MCGS 触摸屏工程及海康 SCMVS 相机方案**。实际设备使用 ABB RAPID、PLC 与相机方案完成任务，**不依赖 Python**。
+[看运行视频 / Demo](01-运行演示/整体运行视频.mp4) · [新手从这里开始 / Start here](06-新手使用说明/从哪里开始.md) · [原程序 / Original programs](02-ABB机器人程序/) · [常见问题 / FAQ](06-新手使用说明/常见问题.md)
 
-## 整体运行视频
+[![Optional protocol tests](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/actions/workflows/tests.yml/badge.svg)](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/actions/workflows/tests.yml)
 
-[观看或下载整体运行演示视频](demo-overall-operation.mp4)
+</div>
 
-作者提供的设备总体运行实拍，原文件名为 12月10日.mp4。视频按原文件上传，未剪辑；它展示现场运行，不替代逐项测试记录。
+## 🎬 先看效果 / See it in action
 
-## 先看这里：实际工程代码
+[![设备实际运行预览 / Real equipment preview](01-运行演示/运行预览.gif)](01-运行演示/整体运行视频.mp4)
 
-| 现场文件 | 用途 |
-|---|---|
-| [site-project/MainModule.mod](site-project/MainModule.mod) | ABB 完整活动主模块：main、k0～k4、s、24 个取签点与 4 个贴标点 |
-| [site-project/user.sys](site-project/user.sys) | ABB reg1～reg5 等数据声明 |
-| [site-project/EIO.cfg](site-project/EIO.cfg) | ABB 现场 I/O 配置 |
-| [site-project/4.gx3](site-project/4.gx3) | 三菱 FX5U 的 GX Works3 原工程 |
-| [site-project/4.MCE](site-project/4.MCE) | MCGS 触摸屏原工程 |
-| [site-project/kkk.scsln](site-project/kkk.scsln) | 海康 SCMVS 原相机方案 |
+**[打开完整原视频 / Open the full original video](01-运行演示/整体运行视频.mp4)** · 约 21 秒 / approximately 21 seconds
 
-来源、打开方式、程序对应关系与校验值见 [现场工程说明](site-project/README.md)。这些原文件由作者于 2026-12-09 确认，发布时保持内容不变；不包含控制柜整机恢复备份或软件授权。
+上方是原视频生成的无声动图预览；完整 MP4 原文件保持不变。不能播放时可下载后用支持 HEVC 的播放器打开。
 
-仓库另附独立通信示例和电脑模拟测试工具，方便技术交流；它们不替代现场原工程。
+The GIF is a silent preview made from the video. The original MP4 is unchanged; download it and use an HEVC-capable player if browser playback is unavailable.
 
-## 工作流程
+## 这套设备做什么？ / What does it do?
+
+完成瓶子装盒、加盖和标签贴装。PLC 指定蓝签或白签，ABB 吸取后送到固定拍照位置；海康相机检查颜色及合格状态。**颜色正确且合格就贴标，错色或 NG 就放回刚才的取料位置。**
+
+The cell loads bottles into boxes, fits lids and applies labels. The PLC selects blue or white. The ABB robot presents the picked label to a fixed camera position. **A matching, accepted label is placed; a wrong-color or NG label is returned to the same pick slot.**
 
 ```mermaid
-flowchart TD
-    A[FX5U 给定目标颜色] --> B[ABB 从当前料位吸取]
-    B --> C[到达固定拍照姿态]
-    C --> D[通过 TCP 发送小写 k]
-    D --> E[相机返回颜色与 OK/NG]
-    E --> F{颜色匹配且 OK?}
-    F -->|是| G[在产品目标位置贴装]
-    F -->|错色或明确 NG| H[返回本次取料位置并释放]
-    E -->|通信失败或非法报文| I[返回独立通信异常状态 e]
-    H --> J[结束本次取签，由任务控制决定下一次请求]
+flowchart LR
+    A[PLC 指定颜色 / Select color] --> B[ABB 吸取标签 / Pick label]
+    B --> C[海康相机检查 / Camera inspection]
+    C --> D{颜色正确且合格? / Match and OK?}
+    D -->|是 / Yes| E[贴到产品上 / Place on product]
+    D -->|错色或 NG / Wrong color or NG| F[原位放回 / Return to pick slot]
 ```
 
-## 已验证的现场流程
+这是固定料位与固定拍照姿态的集成项目，不是视觉定位抓取或强化学习项目。现场设备运行**不需要 Python**。
 
-- PLC 下发蓝签或白签任务，机器人执行对应工序。
-- 一个料盘共 **24 个取签位置**，蓝白标签可以混放；**4 个贴标位置**。
-- 合格且颜色匹配时贴标；错色、低得分 NG 时返回本次取料位置。
-- 设置空位模拟空吸，验证该成像条件下的 NG 返回流程。
-- 光照变化引起的识别波动，通过调整成像条件、阈值及重新标定处理；气动吸取问题通过气路与供气调整处理。
+This is a fixed-slot, fixed-camera-pose integration project, not vision-guided localization or reinforcement learning. **Python is not required to operate the cell.**
 
-以上为项目现场流程记录。当前仓库的独立通信模块经过重新整理，**尚未在 RobotStudio / RobotWare 中编译或重新进行实机验证**；Python 测试只验证协议及模拟服务器，不证明机器人路径或实际视觉性能。公开版本不提供逐次现场测试数据，也不宣称跨产线通用成功率。
+## 📁 我要看哪个文件？ / Where should I look?
 
-## 通信约定
+| 想了解什么 / Your goal | 点击这里 / Open this | 里面是什么 / Contents |
+|---|---|---|
+| 先看效果 / See the result | [01-运行演示](01-运行演示/) | 实机视频与动图 / Real video and preview |
+| 看机器人代码 / Read robot code | [02-ABB机器人程序](02-ABB机器人程序/) | MainModule.mod、user.sys、EIO.cfg |
+| 看 PLC 逻辑 / Inspect PLC logic | [03-PLC程序](03-PLC程序/) | FX5U 的 4.gx3 / GX Works3 project |
+| 看触摸屏 / Inspect the HMI | [04-触摸屏程序](04-触摸屏程序/) | MCGS 的 4.MCE / HMI project |
+| 看相机方案 / Inspect camera setup | [05-海康相机方案](05-海康相机方案/) | SCMVS 的 kkk.scsln / Camera solution |
+| 不知道怎么开始 / New to the project | [06-新手使用说明](06-新手使用说明/从哪里开始.md) | 打开方式、信号、常见问题 / Opening files, signals and FAQ |
+| 在电脑模拟通信 / Simulate communication | [辅助调试工具](辅助调试工具/) | 可选工具，初学者可跳过 / Optional; beginners can skip |
 
-| 项目 | 约定 |
-|---|---|
-| ABB 角色 | TCP 客户端 |
-| 相机角色 | TCP Server |
-| 示例地址 | `192.168.3.66:8192`，按现场网络修改 |
-| 拍照触发 | 小写 ASCII `k`，1 字节 |
-| 合格蓝色 | `b;1;` |
-| 合格白色 | `w;1;` |
-| 蓝色 NG | `b;0;` |
-| 白色 NG | `w;0;` |
+每个目录里的 README.md 都是该目录的说明首页。中文目录供直观查找；英文解释与原程序文件名便于全球读者使用。
 
-返回主体固定为 **4 个 ASCII 字节**。`1`、`0` 是在相机结果输出中明确映射的 OK / NG 字符，不是对任意软件数值状态码的假定。相机必须在 NG 时也输出完整结果。完整说明见 [通信与相机配置](docs/camera-setup.md)。
+Each directory has its own README.md explaining the files. Folder names are Chinese, while the guides are bilingual and original program filenames are preserved.
 
-## 文件导航
+## 🧩 设备与软件 / Hardware and software
 
-| 文件 | 内容 |
-|---|---|
-| [rapid/CameraComm.mod](rapid/CameraComm.mod) | 无运动指令的 RAPID 通信模块；返回 `b`、`w`、`n` 或 `e` |
-| [docs/integration.md](docs/integration.md) | 与取料、原位退回及任务流程的集成方法 |
-| [docs/io-map.md](docs/io-map.md) | 机器人和 PLC 接口、吸盘及计数说明 |
-| [docs/camera-setup.md](docs/camera-setup.md) | SCMVS 触发、结果字段和调试步骤 |
-| [docs/production-notes.md](docs/production-notes.md) | 产线应用范围、版本差异和现场调试经验 |
-| [tools/mock_camera.py](tools/mock_camera.py) | TCP 相机模拟器，不执行图像识别 |
-| [tests](tests) | 标准库单元测试和本机 Socket 集成测试 |
-| [docs/validation.md](docs/validation.md) | 测试项目、执行方式及验证范围 |
-| [CHANGELOG.md](CHANGELOG.md) | 版本更新记录 |
+| 设备 / Component | 负责什么 / Role | 打开工程的软件 / Software |
+|---|---|---|
+| 三菱 Mitsubishi FX5U | 安排工序、指定目标颜色 / Sequence and target color | GX Works3 |
+| ABB 机器人 / Robot | 取瓶、加盖、取签、放回、贴标 / Handling and placement | RobotStudio / ABB controller |
+| 海康 Hikrobot MV-SC3016C 系列 | 拍照、颜色与 OK/NG 检查 / Image capture and inspection | SCMVS |
+| MCGS 触摸屏 / HMI | 配套操作、模拟瓶到位 / Operation and bottle-present simulation | 对应版本 MCGS / Compatible MCGS version |
 
-## 可选：在电脑上模拟验证协议（现场运行不需要）
+原程序使用 **24 个取签位、4 个贴标位**。具体坐标和 I/O 属于原工位；文件不是控制柜完整恢复备份。
 
-只有使用以下可选模拟器及自动测试时，才需要 Python 3.11 或更新版本；无第三方依赖。GitHub 的 Protocol tests 徽章仅代表辅助 Python 测试结果。
+The original program uses **24 pick slots and 4 placement positions**. Coordinates and I/O are specific to the original cell; the files are not a complete controller recovery backup.
 
-```bash
-python -m unittest discover -s tests -v
-```
+**接线参考 / Wiring reference:** [本项目 ABB 信号表](06-新手使用说明/本项目ABB信号表.docx)。其他项目必须按自己的信号表与实际接线修改程序。 / Other projects must adapt the program to their own signal table and wiring.
 
-启动模拟相机：
+## 🚀 第一次使用 / First steps
 
-```bash
-python -m tools.mock_camera --host 127.0.0.1 --port 8192 --responses "b;1;,w;1;,b;0;,w;0;"
-```
+1. **只想了解 / Just exploring:** 看视频，再读 [从哪里开始](06-新手使用说明/从哪里开始.md)。 / Watch the video, then read the getting-started guide.
+2. **想看代码 / Reading code:** 从 [ABB 程序说明](02-ABB机器人程序/程序说明.md) 看 main 与 k0～k4、s 的关系。 / Start with the ABB routine guide.
+3. **想打开工程 / Opening projects:** 在对应厂商软件中打开 PLC、HMI 与 SCMVS 文件；GitHub 不能直接显示梯形图和触摸屏画面。 / Use the vendor applications; GitHub does not render these native project formats.
+4. **想接自己的设备 / Adapting to hardware:** 先核对 [信号对应表](06-新手使用说明/信号对应表.md)、网络、工具与坐标，再在对应软件检查和低速验证。 / Verify signals, networking, tooling and coordinates before software checks and low-speed validation.
 
-另一个终端发起请求：
+## 原程序与辅助示例 / Originals versus optional examples
 
-```bash
-python -m tools.protocol --host 127.0.0.1 --port 8192
-```
+**02～05 目录是作者确认的原工程，本次只整理目录与说明，没有改动原程序。** 文件校验见 [原文件校验值](06-新手使用说明/原文件校验值.sha256)。
 
-每个连接只完成一次 `k → 四字节结果` 交互。服务器依次循环返回设置的结果。要让机器人连接电脑上的模拟器，需要将监听地址和机器人模块中的 `camHost` 改为实际电脑有线地址。
+**Directories 02–05 contain the author-confirmed original projects. This update changes organization and documentation only.** File checksums are provided for verification.
 
-## 独立通信示例的接入方式
+辅助目录的独立 RAPID 示例和 Python 测试是后补的调试材料，不替代原工程。测试徽章仅表示辅助通信测试结果，不代表机器人编译、视觉准确率或实机认证。
 
-1. 核实控制器具备本项目所用 Socket 指令及相应网络配置。
-2. 修改模块内的 `camHost`、`camPort`、`camTimeout`，在对应版本的 RobotStudio / 控制器检查编译。
-3. 先单独检查 `CameraCheck result;` 的返回值，再接入取签流程。
-4. 按 [集成说明](docs/integration.md) 使用当前料位返回，配置运动点、工具数据及实际执行器输出。
+The separate RAPID example and Python tests are supplementary materials, not replacements for the original projects. The badge reports optional protocol tests only, not robot compilation, vision accuracy or hardware certification.
 
-示例的网络超时、严格报文检查和独立异常状态与原现场精简程序有区别。不要将仓库模块直接覆盖到原运动模块后自动运行。
+## 反馈与使用范围 / Feedback and usage
 
-## 资料来源与许可
+[提问或反馈 / Ask a question](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/issues) · [参与贡献 / Contributing](参与贡献.md) · [使用范围与声明 / Usage and notices](使用范围与声明.md) · [更新记录 / Changelog](更新记录.md)
 
-协议与工艺来自本项目的 ABB / 海康相机 / FX5U 联调实践。公开代码和说明为独立整理的技术示例，未复制第三方驱动项目。相机颜色分类使用 SCMVS 内置工具，本项目没有实现新的颜色识别算法。
+目前为公开技术展示，尚未指定通用开源许可证；厂商软件安装包、设备授权、论文和整机恢复备份不在仓库中。
 
-目前是**公开展示版本，尚未授予通用开源使用许可**。具体范围见 [NOTICE.md](NOTICE.md)。厂商软件、说明书、设备授权文件、整机备份及个人论文不在仓库内。
-
-反馈问题时，请提供软件版本、去除敏感信息的原始报文和复现步骤，不要上传账号密码或未经处理的整机备份。
-
-贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)，问题报告请使用仓库的Issue模板。
+This is a public technical showcase without a general open-source license at present. Vendor installers, device licenses, theses and full controller recovery backups are not included.

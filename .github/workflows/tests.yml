@@ -1,23 +1,23 @@
-name: Protocol tests
-
+name: Optional protocol tests
 on:
   push:
   pull_request:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
         python-version: ['3.11', '3.12', '3.13']
+    defaults:
+      run:
+        working-directory: 辅助调试工具
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Run protocol and mock camera tests
+      - name: Run optional protocol tests
         run: python -m unittest discover -s tests -v

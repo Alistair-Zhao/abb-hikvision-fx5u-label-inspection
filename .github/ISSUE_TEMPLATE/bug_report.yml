@@ -1,28 +1,16 @@
-name: 故障或异常反馈
-description: 报告通信、协议、视觉集成或文档问题
-title: '[Bug] '
+name: "故障反馈 / Bug report"
+description: "请提供场景和现象 / Describe your context and observations"
 body:
   - type: textarea
-    id: environment
+    id: context
     attributes:
-      label: 运行环境
-      description: 软件版本、模拟器或实机环境；不要填写密码或设备授权信息。
+      label: "使用场景与软件版本 / Context and software versions"
     validations:
       required: true
   - type: textarea
-    id: reproduction
+    id: details
     attributes:
-      label: 复现步骤
+      label: "问题或建议 / Problem or proposal"
+      description: "说明文件、预期与实际现象；不要上传秘密 / Include files, expected and actual behavior; no secrets"
     validations:
       required: true
-  - type: textarea
-    id: expected
-    attributes:
-      label: 期望结果与实际结果
-    validations:
-      required: true
-  - type: textarea
-    id: frames
-    attributes:
-      label: 脱敏后的原始报文及日志
-      description: 说明触发字符、完整响应及错误发生在哪条指令。

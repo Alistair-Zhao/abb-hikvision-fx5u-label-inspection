@@ -1,14 +1,10 @@
-## 问题与修改
+## 修改目的 / Purpose
 
-说明触发条件、修改前后行为及是否改变接口。
+说明为什么修改以及影响哪些文件。 / Explain why and which files change.
 
-## 验证
+## 验证 / Validation
 
-- [ ] 已运行Python协议与模拟器测试
-- [ ] 已同步修改相关说明或测试
-- [ ] 已明确区分自动测试、RobotStudio编译及实机验证状态
-- [ ] 不包含私人资料、授权文件或无权分发的代码
-
-RobotStudio / RobotWare验证：未执行 / 版本与结果
-
-实机验证：未执行 / 工况与结果
+- [ ] 说明电脑测试、厂商软件检查与实机验证的实际状态 / State desktop, vendor-software and hardware validation separately
+- [ ] 原工程修改已明确标注 / Explicitly identify changes to originals
+- [ ] 中英文说明与链接已同步 / Keep bilingual guides and links consistent
+- [ ] 不含秘密、授权文件或无权发布的内容 / No secrets, license keys or unauthorized material
