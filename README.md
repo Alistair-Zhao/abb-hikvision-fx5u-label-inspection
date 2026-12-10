@@ -1,7 +1,7 @@
 <div align="center">
 
-# ABB + 海康视觉标签检测与贴装
-### ABB + Hikrobot Vision — Label Inspection & Placement
+# ABB + 海康视觉 + FX5U 标签检测与贴装
+### ABB RAPID + Hikrobot Vision + Mitsubishi FX5U — Label Inspection & Placement
 
 **机器人取签，相机检查颜色与得分；合格贴标，错色或 NG 原位放回。**
 
@@ -14,6 +14,8 @@
 ## 项目简介 / Overview
 
 这个仓库记录了我参与搭建的瓶装产品装配工位，使用 **ABB 机器人、海康智能相机和三菱 FX5U PLC**，完成装瓶、加盖和标签贴装。PLC 指定蓝签或白签，相机确认取到的标签是否符合要求，机器人据此贴标或原位放回。
+
+机器人程序使用 ABB RAPID 编写，ABB 通过网线与海康相机进行 TCP Socket 通信。仓库中同时提供 RobotStudio 可读取的机器人模块、GX Works3 的 PLC 工程、海康 SCMVS 相机方案和 MCGS 触摸屏工程。
 
 This repository documents a bottle-assembly cell I helped build with an **ABB robot, a Hikrobot smart camera and a Mitsubishi FX5U PLC**. It loads bottles into boxes, fits lids and applies labels. The PLC requests blue or white; the camera checks the picked label, and the robot either places it or returns it to its original slot.
 
