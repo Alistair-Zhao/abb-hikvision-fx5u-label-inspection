@@ -27,9 +27,9 @@ Connect and receive each have a two-second timeout; this is not a two-second dea
 
 ## 验证范围 / Validation
 
-已完成文本结构检查，并逐例行程序比较：main、k0～k4 去除注释后与现场原版一致。电脑协议测试用于验证报文规则，不代替 RAPID 编译。此改进版尚未在 RobotWare 虚拟控制器或实机验证。
+已完成文本结构检查，并逐例行程序比较：main、k0～k4 去除注释后与现场原版一致。电脑协议测试用于验证报文规则，不代替 RAPID 编译。我已于 2026-12-10 完成此改进版的 RobotStudio 编译检查和实机运行验证，均通过。
 
-Static structure checks and comment-free comparisons confirm that main and k0–k4 are unchanged. Computer protocol tests check the frame rules, not RAPID compilation. This revision has not yet been validated on a RobotWare virtual controller or physical robot.
+Static structure checks and comment-free comparisons confirm that main and k0–k4 are unchanged. Computer protocol tests check the frame rules, not RAPID compilation. On 2026-12-10, I completed the RobotStudio compilation check and physical robot run for this revision; both passed.
 
 加载前在对应 RobotWare 环境检查语法；低速验证蓝/白合格、两类 NG、错色原位放回、非法报文、相机断电和超时。故障时应停在拍照处且不执行贴标或正常放回。中文注释如显示乱码，应按控制器支持的编码导入。
 
@@ -40,3 +40,7 @@ Compile in the matching RobotWare environment before use. At low speed, verify b
 The existing counters still wrap after 24 pick slots and four placement slots. The PLC and loading process must ensure material replenishment and product removal. No vacuum sensing or PLC request-handshake changes are included.
 
 参考 / Reference: [ABB RAPID 技术手册 / Technical reference](https://library.e.abb.com/public/b227fcd260204c4dbeb8a58f8002fe64/Rapid_instructions.pdf)（SocketConnect、SocketReceive、错误处理 / error handling）。
+
+本次记录确认编译和实机运行通过，不表示下列全部故障场景均已逐项测试；具体测试次数、RobotWare 版本和故障注入记录未在此列出。
+
+This record confirms successful compilation and a physical robot run, not completion of every fault scenario listed above. Test counts, the RobotWare version and fault-injection records are not specified here.

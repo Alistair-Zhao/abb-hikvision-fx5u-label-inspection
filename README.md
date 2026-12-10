@@ -81,9 +81,9 @@ The robot program uses **24 pick slots and 4 placement positions**. Check coordi
 
 The revised program distinguishes accepted labels, NG and communication faults, clears previous results before inspection, and handles connection and receive timeouts. Start here when reading the code; the parent folder retains the original field version for comparison.
 
-两个文件都叫 MainModule，是替换关系，不能同时加载。改进版的电脑协议测试已通过，RobotWare 编译和实机验证仍需按说明完成。
+两个文件都叫 MainModule，是替换关系，不能同时加载。改进版已通过电脑协议测试，我也已完成 RobotStudio 编译检查和实机运行验证（2026-12-10）。其他设备使用前仍需按说明核对并验证。
 
-Both files define MainModule and are alternatives, not modules to load together. Computer protocol tests pass; RobotWare compilation and hardware validation must still be completed as described in the guide.
+Both files define MainModule and are alternatives, not modules to load together. Computer protocol tests pass. I also completed the RobotStudio compilation check and physical robot run on 2026-12-10. Other cells still require their own checks and validation.
 
 ## 🚀 第一次使用 / First steps
 
