@@ -23,6 +23,44 @@ I built this bottle-assembly cell with an **ABB robot, a Hikrobot smart camera a
 
 [观看完整视频 / Watch the full video](01-运行演示/整体运行视频.mp4) · 约 21 秒 / ~21 seconds
 
+## 系统连接 / System connections
+
+ABB 与海康智能相机通过**网线（以太网）连接**，在该链路上使用 TCP 通信。相机端提供 TCP Server，ABB 发送触发并读取结果；电脑模拟工具只用于独立调试，不是实机运行的必需环节。
+
+The ABB robot and Hikrobot smart camera are connected by Ethernet cable. The camera acts as the TCP server; ABB sends the trigger and receives the result. Desktop simulation is optional.
+
+```mermaid
+flowchart TD
+    H["MCGS 触摸屏"] -->|"操作与状态，详见原生工程"| P["三菱 FX5U PLC"]
+    P -->|"任务与目标颜色 / I/O"| R["ABB 机器人"]
+    R -->|"完成信号 / I/O"| P
+    R -->|"网线 · TCP · 发送 k"| C["海康智能相机 · TCP Server"]
+    C -->|"同一网线 · 返回四字节结果"| R
+```
+
+PLC 与机器人信号名和地址须对照[信号表](06-使用说明/信号对应表.md)；图中不推定 PLC/HMI 的物理通信接口。TCP 不是安全协议，设备联锁与安全回路须按实际工位验证。
+
+## 从哪里开始 / Start here
+
+| 你想做什么 / Goal | 入口 / Entry |
+|---|---|
+| 看实际运行 / Watch the cell | 上方演示 GIF 与完整视频 |
+| 没有设备，体验报文收发 / Try without hardware | [相机模拟器与测试](辅助调试工具/README.md)，Python 3.11+，无第三方依赖 |
+| 理解取签与贴标 / Read robot logic | [程序说明](02-ABB机器人程序/程序说明.md) · [通信协议](02-ABB机器人程序/视觉通信说明.md) |
+| 移植到自己的实验设备 / Port to a lab cell | [移植与验证检查表](06-使用说明/移植与验证.md) |
+| 提交改进或复现结果 / Contribute | [贡献指南](CONTRIBUTING.md) · [后续方向](ROADMAP.md) |
+
+无设备体验：克隆仓库后，进入“辅助调试工具”目录。先运行测试，再按该目录说明开启两个终端体验相机与客户端。
+
+```bash
+git clone https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection.git
+cd abb-hikvision-fx5u-label-inspection
+cd 辅助调试工具
+python -m unittest discover -s tests -v
+```
+
+**验证边界：** 下面的实机记录来自维护者原工位；CI 仅验证 Python 协议工具，不验证 RAPID 编译、PLC 工程或图像识别准确率。软件版本兼容性和跨工位适用性尚需复现记录，见[验证说明](06-使用说明/移植与验证.md)。
+
 ## 标签检测流程 / Label inspection
 
 **PLC 指定颜色 → ABB 取签 → 相机检测 → 合格贴标 / 错色或 NG 放回原位**
