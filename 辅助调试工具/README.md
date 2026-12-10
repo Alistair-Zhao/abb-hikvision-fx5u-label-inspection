@@ -1,6 +1,6 @@
 # 可选调试工具 / Optional development tools
 
-本目录提供相机通信模拟、协议测试和独立 RAPID 通信示例。设备正常运行不依赖这些工具。
+我把相机通信模拟器、协议测试和独立 RAPID 通信示例放在这个目录，方便没有设备时检查报文收发。设备正常运行不依赖这些工具。
 
 These tools simulate camera communication, test the protocol and provide a standalone RAPID example. They are optional and are not required to run the cell.
 
