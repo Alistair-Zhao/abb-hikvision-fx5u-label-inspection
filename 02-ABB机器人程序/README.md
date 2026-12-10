@@ -1,8 +1,8 @@
 # ABB 机器人程序 / ABB robot programs
 
-视觉通信的完整改进版及改动说明见 [视觉通信说明](视觉通信说明.md)：明确区分 NG 与通信故障，并附中文代码注释。当前 MainModule.mod 已采用改进后的视觉通信；原现场程序位于 [旧版备份](旧版备份/README.md)。
+当前主程序的通信逻辑和使用方法见 [视觉通信说明](视觉通信说明.md)：明确区分 NG 与通信故障，并附中文代码注释。当前主程序为 MainModule.mod；历史程序保存在 [旧版备份](旧版备份/README.md)。
 
-See the [vision communication guide](视觉通信说明.md) for strict NG/fault handling and commented code. MainModule.mod now includes the revised vision communication. The original program is in [旧版备份](旧版备份/README.md).
+See the [vision communication guide](视觉通信说明.md) for the frame format, NG handling and communication faults. MainModule.mod is the current program. The previous version is kept in [旧版备份](旧版备份/README.md).
 
 **先读 [程序说明](程序说明.md)，再打开 MainModule.mod。 / Read the routine guide first, then open MainModule.mod.**
 

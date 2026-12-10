@@ -1,6 +1,8 @@
 # 可选调试工具 / Optional development tools
 
-**初学者可以跳过。本目录不是设备运行必需项。 / Beginners can skip this directory. It is not required to run the cell.**
+本目录提供相机通信模拟、协议测试和独立 RAPID 通信示例。设备正常运行不依赖这些工具。
+
+These tools simulate camera communication, test the protocol and provide a standalone RAPID example. They are optional and are not required to run the cell.
 
 | 路径 / Path | 用途 / Purpose |
 |---|---|
@@ -38,6 +40,6 @@ python -m tools.protocol --host 127.0.0.1 --port 8192
 
 ## RAPID 示例与机器人程序不同 / The optional RAPID example differs
 
-主程序 s 和独立 CameraCheck 都只将明确 b;0;/w;0; 转为 n，连接与接收分别限时 2 秒。区别在于错误处理：主程序遇到非法报文会停住，通信错误清理后上报；独立示例返回 e，由调用方决定后续处理。示例不移动机器人或操作吸盘，不能直接替换 s 后运行。主程序已通过编译和实机运行，独立示例的控制器编译与实机验证尚未完成。
+主程序 s 和独立 CameraCheck 都只将明确 b;0;/w;0; 转为 n，连接与接收分别限时 2 秒。区别在于错误处理：主程序遇到非法报文会停住，通信错误清理后上报；独立示例返回 e，由调用方决定后续处理。示例不移动机器人或操作吸盘，不能直接替换 s 后运行。主程序已在我的设备上通过编译和运行；独立示例还需要在目标控制器上编译和测试。
 
-Both the main s and the standalone CameraCheck map only explicit b;0;/w;0; to n, with separate two-second connect and receive timeouts. Their error handling differs: the main program stops on undefined frames and propagates communication errors after cleanup; the example returns e for the caller to handle. The example contains no motion or suction control and is not a drop-in replacement for s. The main program has passed compilation and a physical robot run; the standalone example has not yet been controller-compiled or hardware-validated.
+Both the main s and the standalone CameraCheck map only explicit b;0;/w;0; to n, with separate two-second connect and receive timeouts. Their error handling differs: the main program stops on undefined frames and propagates communication errors after cleanup; the example returns e for the caller to handle. The example contains no motion or suction control and is not a drop-in replacement for s. I have compiled and run the main program on my robot. The standalone example still needs to be compiled and tested on its target controller.
