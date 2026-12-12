@@ -1,16 +1,22 @@
 name: "故障反馈 / Bug report"
-description: "请提供场景和现象 / Describe your context and observations"
+description: "程序报错、通信中断或动作与预期不符 / Report a reproducible fault"
 body:
   - type: textarea
     id: context
     attributes:
-      label: "使用场景与软件版本 / Context and software versions"
+      label: "设备、软件版本与相关文件 / Setup and affected files"
+      description: "写明是电脑模拟、软件编译还是实机运行。 / Specify simulation, compilation or a hardware run."
     validations:
       required: true
   - type: textarea
     id: details
     attributes:
-      label: "问题或建议 / Problem or proposal"
-      description: "说明文件、预期与实际现象；不要上传秘密 / Include files, expected and actual behavior; no secrets"
+      label: "复现步骤、预期和实际现象 / Steps, expected and actual behavior"
+      placeholder: "例如，模拟器已启动，运行客户端后预期收到四个字节，实际提示超时。"
     validations:
       required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "报文或错误提示 / Frames or errors"
+      description: "请去掉账号、序列号、现场地址和授权信息。 / Remove credentials, serial numbers, site addresses and license data."

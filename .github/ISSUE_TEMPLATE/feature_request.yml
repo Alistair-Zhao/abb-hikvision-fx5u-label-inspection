@@ -1,16 +1,15 @@
-name: "建议与问题 / Suggestions and questions"
-description: "请提供场景和现象 / Describe your context and observations"
+name: "使用问题与改进建议 / Questions and suggestions"
+description: "询问项目用法，或提出改进建议 / Ask about the project or suggest a change"
 body:
   - type: textarea
     id: context
     attributes:
-      label: "使用场景与软件版本 / Context and software versions"
+      label: "想解决什么问题？ / What would you like to do?"
+      description: "可以附上正在看的文件或例程。 / Mention the relevant file or routine if known."
     validations:
       required: true
   - type: textarea
     id: details
     attributes:
-      label: "问题或建议 / Problem or proposal"
-      description: "说明文件、预期与实际现象；不要上传秘密 / Include files, expected and actual behavior; no secrets"
-    validations:
-      required: true
+      label: "已尝试的方法或建议 / What have you tried or proposed?"
+      description: "不要公开设备编号、现场地址、授权文件或保密的项目信息。 / Omit private identifiers, site addresses, licenses and confidential project details."
