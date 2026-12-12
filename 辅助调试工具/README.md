@@ -1,59 +1,46 @@
-# 可选调试工具 / Optional development tools
+# 标签检测与贴装模拟
 
-我把相机通信模拟器、协议测试和独立 RAPID 通信示例放在这个目录，方便没有设备时检查报文收发。设备正常运行不依赖这些工具。
+[下载 ABB-Label-Demo.zip](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/raw/refs/heads/main/%E8%BE%85%E5%8A%A9%E8%B0%83%E8%AF%95%E5%B7%A5%E5%85%B7/ABB-Label-Demo.zip) · [工位程序](../02-ABB机器人程序/MainModule.mod) · [I/O 信号对照](../06-使用说明/信号对应表.md)
 
-These tools simulate camera communication, test the protocol and provide a standalone RAPID example. They are optional and are not required to run the cell.
+我把当前 ABB 程序里的取签、拍照、判断和退签流程做成了离线演示。解压后双击 **`ABB-Label-Demo.html`**，用浏览器打开即可。演示不会连接现场设备。
 
-| 路径 / Path | 用途 / Purpose |
-|---|---|
-| [tools/mock_camera.py](tools/mock_camera.py) | 电脑模拟相机，发预设结果，不识别图像 / Sends preset responses, no image recognition |
-| [tools/protocol.py](tools/protocol.py) | 电脑模拟客户端，发 k 并解析四字节结果 / Client for trigger and result parsing |
-| [tests/](tests/) | 检查四种结果、分段接收、断线、超时等 / Protocol and socket test cases |
-| [CameraComm.mod](独立通信示例/CameraComm.mod) | 另一个无运动 RAPID 示例；不是现场 MainModule / Separate motion-free example, not the current main module |
+## 让相机连续两次返回白签合格
 
-## 电脑测试 / Desktop tests
+1. 选“蓝签”和“白签合格”，点“运行一次”。收到 `w;1;`，颜色不符，标签放回第 1 格，`X31` 没有脉冲。
+2. 保留“白签合格”，把 PLC 请求改成“白签”，再运行一次。机器人从第 2 格取签，贴到第 1 个位置，`X31` 出现 0.5 秒脉冲。
 
-仅使用本目录时需要 Python 3.11+，无第三方依赖。先在终端进入本目录，再执行：
+换成蓝签或白签 NG，可以看到取签计数前进，贴标计数不变。选“报文错误”或“接收超时”时，演示停在拍照位。点“重置”清空本次模拟记录。
 
-Python 3.11+ is needed only for these tools, with no third-party dependencies. Change the terminal directory to this folder first:
+演示根据选定的结果判定，画面和动作时长仅为示意。图像识别、机械路径和实机故障恢复需要在对应设备上验证。
 
-```bash
-python -m unittest discover -s tests -v
-```
+## 本机 TCP 测试（可选）
 
-下面两个终端都使用本机测试端口 `18192`。先启动模拟相机。 / Both terminals use local test port `18192`. Start the simulator first.
+[![Protocol tests](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/actions/workflows/tests.yml/badge.svg)](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/actions/workflows/tests.yml)
+
+想看实际的 Socket 收发时，再用压缩包里的 `TCP` 目录。用 Python 3.11 或以上版本在解压目录运行下面一条命令，无需安装第三方库。
 
 ```bash
-python -m tools.mock_camera --host 127.0.0.1 --port 18192 --responses "b;1;,w;1;,b;0;,w;0;"
+python TCP/check.py
 ```
 
-另开一个终端，进入同一目录运行客户端。 / Run the client from the same folder in another terminal.
-
-```bash
-python -m tools.protocol --host 127.0.0.1 --port 18192
-```
-
-客户端一次只发一个 `k`，收到结果后退出。保持第一个终端运行，在第二个终端连续执行上面的命令四次，应当依次看到下面四行。第五次从蓝签合格开始循环。
-
-Run the client command four times with the same server running. Each call sends one `k` and exits. The fifth call starts the sequence again.
+它在本机启动模拟相机，客户端依次建立四次连接，各发送一次小写 `k`，校验完自动关闭服务。正常输出包含这四行。
 
 ```text
-frame='b;1;', result='b'
-frame='w;1;', result='w'
-frame='b;0;', result='n'
-frame='w;0;', result='n'
+k -> b;1; -> b
+k -> w;1; -> w
+k -> b;0; -> n
+k -> w;0; -> n
 ```
 
-`n` 表示相机明确返回 NG。客户端只解析报文，贴标与否还要由 [ABB 主程序](../02-ABB机器人程序/程序说明.md)对照 PLC 的请求判断。测试结束后在第一个终端按 `Ctrl+C`。
+## 想改报文或排查通信时
 
-Only an explicit NG result maps to `n`. The robot also checks the requested color before placement. Press `Ctrl+C` in the first terminal to stop the simulator.
+- [模拟相机](tools/mock_camera.py)按设定顺序返回结果，支持延迟和分段发送。
+- [客户端](tools/protocol.py)发触发字符，收满四字节后解析。只有明确的 NG 报文才解析成 `n`。
+- 在本目录运行 `python -m unittest discover -s tests -v`，可检查[协议和连接测试](tests/)。自动测试仅覆盖这些电脑工具。
+- [独立 RAPID 示例](独立通信示例/CameraComm.mod)不带运动或吸盘操作。`CameraCheck` 遇到异常返回 `e`。现场[主程序](../02-ABB机器人程序/视觉通信说明.md)在非法报文时停住，通信错误则清理后上报。两段程序的异常处理不同，独立示例还需在目标控制器上验证。
 
-`127.0.0.1` 只连接本机。模拟器不控制机器人，也不验证图像识别效果。
+## Offline demo
 
-127.0.0.1 means this computer, not the physical camera. The simulator does not control the robot or validate real image recognition.
+[Download the ZIP](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/raw/refs/heads/main/%E8%BE%85%E5%8A%A9%E8%B0%83%E8%AF%95%E5%B7%A5%E5%85%B7/ABB-Label-Demo.zip), extract it and open `ABB-Label-Demo.html` in a browser. Choose a blue request and a passing white label, then switch the request to white. Watch the slot counter and the `X31` pulse. The browser simulates the decision logic offline.
 
-## RAPID 示例与机器人程序不同 / The optional RAPID example differs
-
-主程序 s 和独立 CameraCheck 都只将明确 b;0;/w;0; 转为 n，连接与接收分别限时 2 秒。区别在于错误处理：主程序遇到非法报文会停住，通信错误清理后上报；独立示例返回 e，由调用方决定后续处理。示例不移动机器人或操作吸盘，不能直接替换 s 后运行。主程序已在我的设备上通过编译和运行；独立示例还需要在目标控制器上编译和测试。
-
-Both the main s and the standalone CameraCheck map only explicit b;0;/w;0; to n, with separate two-second connect and receive timeouts. Their error handling differs: the main program stops on undefined frames and propagates communication errors after cleanup; the example returns e for the caller to handle. The example contains no motion or suction control and is not a drop-in replacement for s. I have compiled and run the main program on my robot. The standalone example still needs to be compiled and tested on its target controller.
+For a real local TCP exchange, run `python TCP/check.py` from the extracted folder with Python 3.11+. Only this optional check requires Python.

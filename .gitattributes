@@ -6,6 +6,9 @@
 02-ABB机器人程序/MainModule.mod -text
 02-ABB机器人程序/user.sys -text
 02-ABB机器人程序/EIO.cfg -text
+02-ABB机器人程序/旧版备份/MainModule.mod -text
+*.docx binary
+*.zip binary
 *.gx3 -text
 *.MCE -text
 *.scsln -text

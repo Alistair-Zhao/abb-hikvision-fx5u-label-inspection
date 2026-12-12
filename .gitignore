@@ -10,6 +10,7 @@ Thumbs.db
 *.docx
 *.pdf
 *.zip
+!辅助调试工具/ABB-Label-Demo.zip
 *.rar
 *.bak
 *.gx3
