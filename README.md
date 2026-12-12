@@ -1,12 +1,14 @@
 # ABB + 海康视觉 + FX5U 标签检测与贴装
 
+由 [Alistair-Zhao](https://github.com/Alistair-Zhao) 整理发布 · [实机视频](01-运行演示/整体运行视频.mp4) · [ABB 主程序](02-ABB机器人程序/MainModule.mod) · [I/O 信号表](06-使用说明/信号对应表.md) · [工程使用指南](06-使用说明/使用指南.md)
+
+这是我参与搭建的一套瓶装产品装配工位。我把现场用的机器人程序、PLC 工程、触摸屏工程、相机方案和接线表整理在这里，方便大家对着实机视频看程序。
+
+三菱 FX5U 负责下发取瓶、加盖和贴标任务。ABB 机器人通过网线与海康智能相机直接通信。**取到的标签颜色符合要求、检测也合格，机器人才会贴标。错色或 NG 就放回原来的料格。**
+
 **ABB RAPID · Hikrobot Vision · Mitsubishi FX5U · Label Inspection & Placement**
 
-这是我参与搭建的瓶装产品装配工位。三菱 FX5U PLC 下发取瓶、加盖和贴标任务，ABB 机器人通过网线与海康智能相机进行 TCP Socket 通信。**标签颜色符合要求且检测合格才贴标，错色或 NG 就放回原来的料格。**
-
-I helped build this bottle assembly cell. The FX5U requests a blue or white label. The ABB robot checks the camera result over Ethernet and either places the label or returns it to its original slot.
-
-[ABB 主程序](02-ABB机器人程序/MainModule.mod) · [ABB 与 FX5U 的 I/O 信号表（Word）](06-使用说明/本项目ABB信号表.docx) · [使用指南](06-使用说明/使用指南.md) · [电脑模拟](辅助调试工具/README.md)
+I helped build this cell and published the programs, wiring sheet and footage here. The robot reads the camera over a TCP socket, checks the result against the PLC request and either places the label or returns it to the same slot.
 
 ## ABB 原版程序运行视频（修改前）
 
@@ -60,26 +62,13 @@ The [wiring sheet](06-使用说明/本项目ABB信号表.docx) lists ABB termina
 | [MCGS 触摸屏 / HMI](04-触摸屏程序/README.md) | [4.MCE](04-触摸屏程序/4.MCE) | MCGS |
 | [海康智能相机 / Camera](05-海康相机方案/README.md) | [kkk.scsln](05-海康相机方案/kkk.scsln) · [相机设置](05-海康相机方案/设置说明.md) | SCMVS |
 
-## 没有设备怎么试 / Try without hardware
-
-[![Protocol tests](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/actions/workflows/tests.yml/badge.svg)](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/actions/workflows/tests.yml)
-
-现场运行不依赖 Python。只有电脑时，可以用 Python 3.11 及以上版本检查报文收发，无需安装第三方库。下面的命令运行通信测试，[模拟器说明](辅助调试工具/README.md)里有收发示例和预期输出。
-
-Python is optional. Use Python 3.11+ to run the protocol tests or follow the [simulator guide](辅助调试工具/README.md) to exchange sample frames locally.
-
-```bash
-git clone https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection.git
-cd abb-hikvision-fx5u-label-inspection
-cd 辅助调试工具
-python -m unittest discover -s tests -v
-```
+[下载离线模拟包 / Offline demo](https://github.com/Alistair-Zhao/abb-hikvision-fx5u-label-inspection/raw/refs/heads/main/%E8%BE%85%E5%8A%A9%E8%B0%83%E8%AF%95%E5%B7%A5%E5%85%B7/ABB-Label-Demo.zip) · 解压后双击 `ABB-Label-Demo.html`，可以看到同一条相机报文在不同任务下会触发什么动作。[使用说明](辅助调试工具/README.md)
 
 ## 当前主程序验证 / Current version
 
-我在 **2026-12-10** 用 RobotStudio 检查了当前主程序，并在原工位实机运行通过。上面的自动测试只检查 Python 通信工具。换设备前请先看[移植与验证](06-使用说明/移植与验证.md)，逐项核对坐标、工具、接线、相机参数和设备联锁。原版与当前版不能同时加载。
+**2026-12-10**，我用 RobotStudio 编译了当前主程序，并在原工位实机运行通过。换设备前请先看[移植与验证](06-使用说明/移植与验证.md)，逐项核对坐标、工具、接线、相机参数和设备联锁。原版与当前版不能同时加载。
 
-I compiled the current main program in RobotStudio and ran it on the original cell on **2026-12-10**. Automated tests cover only the Python tools. Review the [porting checklist](06-使用说明/移植与验证.md) before adapting the project. Load only one version of the robot module.
+I compiled the current main program in RobotStudio and ran it on the original cell on **2026-12-10**. Review the [porting checklist](06-使用说明/移植与验证.md) before adapting the project. Load only one version of the robot module.
 
 ## 反馈与使用范围 / Feedback and permissions
 
