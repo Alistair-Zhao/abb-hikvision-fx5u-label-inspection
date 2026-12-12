@@ -1,11 +1,17 @@
-# MCGS 触摸屏工程 / Original MCGS HMI project
+# MCGS 触摸屏 / HMI
 
-**[下载或打开 4.MCE](4.MCE)** — 使用兼容版本的 MCGS 工程软件。 / Open with a compatible MCGS engineering application.
+[4.MCE](4.MCE) · [配套 FX5U 工程 / PLC project](../03-PLC程序/README.md)
 
-这里是我这套工位配套的触摸屏工程，用于操作工位和模拟瓶到位条件。工程使用 M300 模拟瓶到位，它不是相机结果或贴标完成信号。具体按钮与 PLC 变量绑定应在工程中查看。
+我在触摸屏上用 `M300` 模拟瓶到位。联调时，瓶到位、相机判定和贴标完成这三项要分开看。
 
-This is the cell's HMI project for operation and bottle-present simulation. M300 simulates bottle presence; it is not a camera result or label-placement completion signal. Inspect button-to-PLC bindings in the native project.
+I use `M300` to simulate bottle presence on the HMI. The inspection result and placement feedback come from different devices.
 
-下载 4.MCE 后，在 MCGS 中查看画面、按钮和 PLC 变量绑定。连接实际设备前，核对触摸屏型号、通信驱动及串口或网络参数。
+| 现场要看什么 / Question | 到哪里看 / Where to check |
+|---|---|
+| 模拟瓶到位 / Simulated bottle presence | MCGS 按钮绑定和 PLC 的 `M300` / HMI binding and PLC bit |
+| 标签检测结果 / Inspection result | ABB 示教器上 `s` 输出的四字节报文 / Four bytes printed by `s` on the pendant |
+| 贴标是否完成 / Placement complete | ABB 的 `o9` 脉冲和对应的 PLC 输入 / Robot output and matching PLC input |
 
-Download 4.MCE and open it in MCGS to inspect screens, buttons and PLC variable bindings. Check the HMI model, communication driver and serial/network parameters before connecting hardware.
+用兼容版本的 MCGS 打开工程，核对画面按钮、变量绑定和通信驱动。PLC 端的条件在 GX Works3 中查看。换设备时还要确认屏幕型号和通信参数。
+
+Open the project in a compatible MCGS version to check buttons, bindings and the driver. Check PLC conditions in GX Works3. Confirm the HMI model and communication settings for your equipment.
