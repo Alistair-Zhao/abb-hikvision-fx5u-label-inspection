@@ -6,11 +6,10 @@ These tools simulate camera communication, test the protocol and provide a stand
 
 | 路径 / Path | 用途 / Purpose |
 |---|---|
-| tools/mock_camera.py | 电脑模拟相机，发预设结果，不识别图像 / Sends preset responses, no image recognition |
-| tools/protocol.py | 电脑模拟客户端，发 k 并解析四字节结果 / Client for trigger and result parsing |
-| tools/__init__.py | Python 包标记 / Python package marker |
-| tests/ | 检查四种结果、分段接收、断线、超时等 / Protocol and socket test cases |
-| 独立通信示例/CameraComm.mod | 另一个无运动 RAPID 示例；不是现场 MainModule / Separate motion-free example, not the current main module |
+| [tools/mock_camera.py](tools/mock_camera.py) | 电脑模拟相机，发预设结果，不识别图像 / Sends preset responses, no image recognition |
+| [tools/protocol.py](tools/protocol.py) | 电脑模拟客户端，发 k 并解析四字节结果 / Client for trigger and result parsing |
+| [tests/](tests/) | 检查四种结果、分段接收、断线、超时等 / Protocol and socket test cases |
+| [CameraComm.mod](独立通信示例/CameraComm.mod) | 另一个无运动 RAPID 示例；不是现场 MainModule / Separate motion-free example, not the current main module |
 
 ## 电脑测试 / Desktop tests
 
@@ -22,19 +21,34 @@ Python 3.11+ is needed only for these tools, with no third-party dependencies. C
 python -m unittest discover -s tests -v
 ```
 
-启动模拟相机 / Start the mock camera:
+下面两个终端都使用本机测试端口 `18192`。先启动模拟相机。 / Both terminals use local test port `18192`. Start the simulator first.
 
 ```bash
-python -m tools.mock_camera --host 127.0.0.1 --port 8192 --responses "b;1;,w;1;,b;0;,w;0;"
+python -m tools.mock_camera --host 127.0.0.1 --port 18192 --responses "b;1;,w;1;,b;0;,w;0;"
 ```
 
-另一个终端进入同一目录 / In another terminal in the same directory:
+另开一个终端，进入同一目录运行客户端。 / Run the client from the same folder in another terminal.
 
 ```bash
-python -m tools.protocol --host 127.0.0.1 --port 8192
+python -m tools.protocol --host 127.0.0.1 --port 18192
 ```
 
-127.0.0.1 只连接本机，不是实际相机的地址。模拟器不控制机器人，也不证明实际图像识别效果。
+客户端一次只发一个 `k`，收到结果后退出。保持第一个终端运行，在第二个终端连续执行上面的命令四次，应当依次看到下面四行。第五次从蓝签合格开始循环。
+
+Run the client command four times with the same server running. Each call sends one `k` and exits. The fifth call starts the sequence again.
+
+```text
+frame='b;1;', result='b'
+frame='w;1;', result='w'
+frame='b;0;', result='n'
+frame='w;0;', result='n'
+```
+
+`n` 表示相机明确返回 NG。客户端只解析报文，贴标与否还要由 [ABB 主程序](../02-ABB机器人程序/程序说明.md)对照 PLC 的请求判断。测试结束后在第一个终端按 `Ctrl+C`。
+
+Only an explicit NG result maps to `n`. The robot also checks the requested color before placement. Press `Ctrl+C` in the first terminal to stop the simulator.
+
+`127.0.0.1` 只连接本机。模拟器不控制机器人，也不验证图像识别效果。
 
 127.0.0.1 means this computer, not the physical camera. The simulator does not control the robot or validate real image recognition.
 
