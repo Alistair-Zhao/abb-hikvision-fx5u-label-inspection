@@ -6,7 +6,7 @@
 
 I helped build this bottle assembly cell. The FX5U requests a blue or white label. The ABB robot checks the camera result over Ethernet and either places the label or returns it to its original slot.
 
-[ABB 主程序](02-ABB机器人程序/MainModule.mod) · [本项目 ABB 信号表（Word）](06-使用说明/本项目ABB信号表.docx) · [使用指南](06-使用说明/使用指南.md) · [电脑模拟](辅助调试工具/README.md)
+[ABB 主程序](02-ABB机器人程序/MainModule.mod) · [ABB 与 FX5U 的 I/O 信号表（Word）](06-使用说明/本项目ABB信号表.docx) · [使用指南](06-使用说明/使用指南.md) · [电脑模拟](辅助调试工具/README.md)
 
 ## ABB 原版程序运行视频（修改前）
 
@@ -47,9 +47,9 @@ flowchart TD
     C -->|"四字节检测结果"| R
 ```
 
-[本项目 ABB 信号表](06-使用说明/本项目ABB信号表.docx)是我在这套工位上使用的接线表。[信号对应表](06-使用说明/信号对应表.md)列出了端子、PLC 地址、ABB 信号名和对应工序。
+[这套工位的 I/O 信号表（Word）](06-使用说明/本项目ABB信号表.docx)里，A 端是 ABB 机器人，B 端是 FX5U PLC。PLC 从 `Y` 点发任务，从 `X` 点接收机器人反馈。每道工序用到的地址和端子都列在[信号对应表](06-使用说明/信号对应表.md)里。
 
-The [wiring sheet](06-使用说明/本项目ABB信号表.docx) is from this cell. See the [I/O guide](06-使用说明/信号对应表.md) for terminal labels, PLC addresses and RAPID names.
+The [wiring sheet](06-使用说明/本项目ABB信号表.docx) lists ABB terminals on side A and FX5U addresses on side B. The PLC sends requests through `Y` outputs and receives feedback through `X` inputs. See the [I/O guide](06-使用说明/信号对应表.md) for each task.
 
 ## 工程文件 / Project files
 
