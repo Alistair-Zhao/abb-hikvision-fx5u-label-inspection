@@ -1,22 +1,22 @@
-# 三菱 FX5U 工程 / Original Mitsubishi FX5U project
+# 三菱 FX5U PLC / Mitsubishi FX5U
 
-**[下载或打开 4.gx3](4.gx3)** — 使用 GX Works3。 / Open with GX Works3.
+[4.gx3](4.gx3) · GX Works3 · [本项目 ABB 信号表（Word）](../06-使用说明/本项目ABB信号表.docx) · [程序信号对照 / I/O](../06-使用说明/信号对应表.md)
 
-我在这套工位中用 FX5U 控制工序，向 ABB 指定任务和目标标签颜色。机器人完成后用相应输出反馈；相机结果由 ABB 读取。
+我用 FX5U 下发任务和目标颜色。ABB 通过网线直接读取相机结果，完成工序后给 PLC 发脉冲。
 
-The PLC controls the sequence and sends the task and target label color to ABB. The robot reports completion through outputs and reads camera results itself.
+The FX5U requests a task and target color. ABB reads the camera over Ethernet and pulses the corresponding output after completing the operation.
 
-| 机器人输入 / Robot input | 含义 / Meaning |
-|---|---|
-| i9 | 取瓶任务 / Bottle handling |
-| i10 | 加盖任务 / Lid placement |
-| i11 | 蓝签任务 / Blue-label request |
-| i12 | 白签任务 / White-label request |
+| 工序 / Task | ABB 输入 / Input | RAPID | ABB 完成输出 / Completion |
+|---|---|---|---|
+| 取瓶放盒 / Load bottle | `i9` | `k0` | `o7` |
+| 加盖 / Fit lid | `i10` | `k1` | `o8` |
+| 蓝签 / Blue label | `i11` | `k2` → `k4` | 贴标后发 `o9` / `o9` after placement |
+| 白签 / White label | `i12` | `k3` → `k4` | 贴标后发 `o9` / `o9` after placement |
 
-此表是 ABB 程序里的信号名，不是 FX5U 的物理端子编号。PLC 的具体地址、梯形图与连线须在工程及实际接线中核实。不要把 i11 直接当作 PLC 的 X11。
+[ABB 主程序](../02-ABB机器人程序/MainModule.mod)将完成输出置位，等待 0.5 秒后复位。**蓝签和白签共用 `o9`，错色或 NG 退回时不发这个脉冲。** 联调时要核对 PLC 如何结束请求，以及下一次取签由什么条件触发。
 
-These are ABB signal names, not FX5U terminal numbers. Confirm PLC addresses, ladder logic and wiring in the native project and actual cell; i11 is not automatically PLC X11.
+The robot waits 0.5 s before resetting each completion output. Both label tasks share `o9`. A return produces no pulse. Check how the PLC ends a request and starts the next pick.
 
-下载 4.gx3 后，在 GX Works3 中打开，即可查看梯形图、变量和设备参数。GitHub 网页不能直接显示梯形图。
+表中是 ABB 逻辑信号名。核对 PLC 的 X/Y 地址时，请用 GX Works3 打开工程，对照梯形图、[EIO.cfg](../02-ABB机器人程序/EIO.cfg) 和现场接线。
 
-Download 4.gx3 and open it in GX Works3 to view ladder diagrams, variables and device parameters. GitHub does not display the ladder diagrams directly.
+Verify PLC addresses against the ladder logic in GX Works3, the ABB I/O configuration and the wiring.
